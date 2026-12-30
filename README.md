@@ -82,7 +82,7 @@ npm start
 
 ## Credit
 
-Built by George Stoica ([@stg_george](https://x.com/stg_george)) with AI tools.
+Built by George Stoica ([@iAgainstMyself](https://x.com/iAgainstMyself)) with AI tools.
 
 ## License
 
