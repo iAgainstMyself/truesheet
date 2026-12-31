@@ -1,89 +1,33 @@
 # TrueSheet
 
-TrueSheet is a free label-sheet app. Design Avery-compatible US Letter and A4 sheets in the browser, then export a print-accurate PDF with no watermark and no account.
+Print-accurate Avery-compatible US Letter and A4 label sheet PDFs, generated in the browser.
 
-Live app: [https://truesheet.apps.grok.bot](https://truesheet.apps.grok.bot)
+Live app: [https://truesheet.stoicageorge.com](https://truesheet.stoicageorge.com)
 
-TrueSheet is compatible with Avery® sheets and is not affiliated with Avery Products Corporation. Avery is a trademark of its owner.
+TrueSheet stores verified millimetre geometry for US Letter and A4 sheet codes, previews round, oval, and rectangular dies, and exports a lossless PDF with printer nudge and scale correction. Compatible with Avery® sheets; not affiliated with Avery Products Corporation.
 
-## Features
-
-- 12 verified sheet templates: 5160, 5163, 5164, 22807, 22806, 22830, 8293, 22822, 22804, L7160, L7163, and L3416
-- Official millimetre geometry for round, oval, and rectangular dies
-- Browser designer with PNG, JPG, and SVG artwork plus text layers
-- Safe-area and bleed guides, optional die-cut outlines, and partial-sheet cell selection
-- Calibration PDF with 100 mm rulers, crosshairs, and Actual Size instructions
-- Printer correction: X/Y nudge in 0.1 mm steps and X/Y scale, stored in the browser
-- Client-side PDF export at Letter 612 × 792 pt and A4 595.28 × 841.89 pt
-- Template pages for each sheet code
-- Optional TrueSheet Pro waitlist. Artwork and label text stay in the browser.
-
-## Screenshots
-
-Home page:
-
-![TrueSheet home page](docs/screenshots/home.png)
-
-Designer for the 2 inch round sheet:
-
-![TrueSheet designer](docs/screenshots/designer.png)
-
-Template page for the 2 inch square sheet:
-
-![TrueSheet 22806 template page](docs/screenshots/template-22806.png)
-
-## Tech stack
-
-- Next.js 15 and React 19
-- TypeScript
-- Tailwind CSS 4
-- pdf-lib and fontkit for PDF export
-- Postgres for waitlist storage, with an embedded local database for development
-- Vitest for geometry and PDF tests
-
-Fonts: Libre Baskerville and Source Sans 3, both under the SIL Open Font License. See `licenses/`.
-
-## Local setup
-
-Requirements: Node.js 20 or newer.
+## Run locally
 
 ```bash
-git clone https://github.com/iAgainstMyself/truesheet.git
-cd truesheet
-cp .env.example .env.local
 npm install
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-`.env.example` is enough for a local run. Leave `DATABASE_URL` empty to store the waitlist in the local `.pglite` database. Replace `TRUESHEET_WAITLIST_ADMIN` before using `/admin/waitlist`.
-
 ```bash
 npm test
 npm run build
-npm start
 ```
 
-## Deploy
+## What v1 includes
 
-1. Set `DATABASE_URL` to a Postgres database.
-2. Set `TRUESHEET_WAITLIST_ADMIN` to a long unique password.
-3. Optionally set `DATABASE_URL_UNPOOLED` if migrations should use a direct connection.
-4. Install, build, and start:
+- Verified templates, including 5160, 5161, 5162, 5163, 5164, 5165, 5167, 5168, 5195, 5266, 22805, 22806, 22807, 22808, 22820, 22822, 22827, 22830, 8293, 22804, 94102, 94103, 94513, L7160, L7161, L7162, L7163, L7164, L7165, L7173, L7651, and L3416
+- Browser label designer with PNG/JPG/SVG artwork and four text layers
+- Partial-sheet cell selection
+- Calibration PDF with 100 mm rulers, plus X/Y nudge and scale correction
+- Client-side `pdf-lib` export at Letter 612 × 792 pt and A4 595.28 × 841.89 pt
+- Template landing pages at `/templates/avery-<code>`
+- TrueSheet Pro waitlist at `/pro`, stored in Postgres when published
 
-```bash
-npm ci
-npm run build
-npm start
-```
-
-`npm run build` applies the SQL files in `migrations/` when `DATABASE_URL` is set. The public demo stays at [https://truesheet.apps.grok.bot](https://truesheet.apps.grok.bot). A new deployment should use its own database and admin password. This repository does not include waitlist signups, database dumps, or credentials.
-
-## Credit
-
-Built by George Stoica ([@iAgainstMyself](https://x.com/iAgainstMyself)) with AI tools.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+Artwork and label text stay in the browser. Waitlist emails are saved only to notify early-access interest.

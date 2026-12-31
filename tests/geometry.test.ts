@@ -30,8 +30,9 @@ describe("unit conversion", () => {
 });
 
 describe("verified template geometry", () => {
-  it("includes the 12 v1 templates", () => {
-    expect(TEMPLATES.map((t) => t.id)).toEqual([
+  it("keeps the original v1 templates and the added sheet codes", () => {
+    const ids = TEMPLATES.map((t) => t.id);
+    for (const id of [
       "5160",
       "5163",
       "5164",
@@ -44,7 +45,30 @@ describe("verified template geometry", () => {
       "L7160",
       "L7163",
       "L3416",
-    ]);
+      "5161",
+      "5162",
+      "5165",
+      "5167",
+      "5168",
+      "5195",
+      "5266",
+      "22805",
+      "22808",
+      "22820",
+      "22827",
+      "94102",
+      "94103",
+      "94513",
+      "L7161",
+      "L7162",
+      "L7164",
+      "L7165",
+      "L7173",
+      "L7651",
+    ]) {
+      expect(ids).toContain(id);
+    }
+    expect(ids).toHaveLength(32);
   });
 
   it("keeps 22806 square and 22807 round with the official 15.87 mm margins", () => {
@@ -81,6 +105,65 @@ describe("verified template geometry", () => {
     expect(bounds.bottomMm).toBeLessThanOrEqual(paper.heightMm + 0.05);
     expect(hGapMm(template)).toBeCloseTo(template.hPitchMm - template.labelWidthMm, 8);
     expect(vGapMm(template)).toBeCloseTo(template.vPitchMm - template.labelHeightMm, 8);
+  });
+
+  it.each([
+    "5161",
+    "5162",
+    "5165",
+    "5167",
+    "5168",
+    "5195",
+    "5266",
+    "22805",
+    "22808",
+    "22820",
+    "22827",
+    "94102",
+    "94103",
+    "94513",
+    "L7161",
+    "L7162",
+    "L7164",
+    "L7165",
+    "L7173",
+    "L7651",
+  ])("%s geometry fits the page without overlaps", (id) => {
+    const template = getTemplate(id)!;
+    const paper = paperOf(template);
+    const cells = labelCellsMm(template);
+    expect(cells).toHaveLength(labelCount(template));
+    expect(cells[0].xMm).toBe(template.leftMarginMm);
+    expect(cells[0].yFromTopMm).toBe(template.topMarginMm);
+
+    for (const cell of cells) {
+      expect(cell.xMm).toBeGreaterThanOrEqual(template.leftMarginMm - 0.001);
+      expect(cell.yFromTopMm).toBeGreaterThanOrEqual(template.topMarginMm - 0.001);
+      expect(cellFitsOnSheet(cell, paper)).toBe(true);
+      expect(cell.xMm + cell.widthMm).toBeLessThanOrEqual(paper.widthMm + 0.05);
+      expect(cell.yFromTopMm + cell.heightMm).toBeLessThanOrEqual(paper.heightMm + 0.05);
+    }
+
+    for (let i = 0; i < cells.length; i += 1) {
+      for (let j = i + 1; j < cells.length; j += 1) {
+        const a = cells[i];
+        const b = cells[j];
+        const overlapX = Math.min(a.xMm + a.widthMm, b.xMm + b.widthMm) - Math.max(a.xMm, b.xMm);
+        const overlapY =
+          Math.min(a.yFromTopMm + a.heightMm, b.yFromTopMm + b.heightMm) - Math.max(a.yFromTopMm, b.yFromTopMm);
+        expect(overlapX > 0.05 && overlapY > 0.05).toBe(false);
+      }
+    }
+  });
+
+  it("resolves officially equivalent product numbers to the same sheet", () => {
+    expect(getTemplate("5260")?.id).toBe("5160");
+    expect(getTemplate("18160")?.id).toBe("5160");
+    expect(getTemplate("8163")?.id).toBe("5163");
+    expect(getTemplate("18163")?.id).toBe("5163");
+    expect(getTemplate("5261")?.id).toBe("5161");
+    expect(getTemplate("5262")?.id).toBe("5162");
+    expect(getTemplate("8167")?.id).toBe("5167");
   });
 
   it("places the first 5160 label at the measured origin", () => {

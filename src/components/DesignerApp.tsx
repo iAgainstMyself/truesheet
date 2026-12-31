@@ -47,7 +47,7 @@ export function DesignerApp({ initialTemplate }: Props) {
     const stored = loadStoredDesign();
     const fromQuery = getTemplate(initialTemplate);
     const fromStore = getTemplate(stored.templateId);
-    const nextTemplate = fromQuery ?? fromStore ?? TEMPLATES[3];
+    const nextTemplate = fromQuery ?? fromStore ?? getTemplate("22807") ?? TEMPLATES[0];
     setTemplate(nextTemplate);
     setDesign(stored.design);
     setCalibration(loadCalibration());

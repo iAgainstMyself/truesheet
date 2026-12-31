@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { OG_IMAGE_URL, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const sans = localFont({
@@ -26,12 +27,25 @@ const serif = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "TrueSheet — print-accurate Avery label sheets",
     template: "%s · TrueSheet",
   },
   description:
     "Design and export print-accurate Avery US Letter and A4 label sheets in the browser. Verified millimetre geometry, printer calibration, and lossless PDF export.",
+  openGraph: {
+    title: "TrueSheet",
+    siteName: "TrueSheet",
+    type: "website",
+    url: SITE_URL,
+    images: [{ url: OG_IMAGE_URL, width: 1200, height: 630, type: "image/jpeg" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TrueSheet",
+    images: [OG_IMAGE_URL],
+  },
 };
 
 export default function RootLayout({
@@ -41,14 +55,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <meta property="og:title" content="TrueSheet" />
-        <meta property="og:image" content="/og.jpg" />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-      </head>
       <body className={`${sans.variable} ${serif.variable} antialiased`}>
         <SiteHeader />
         <main>{children}</main>

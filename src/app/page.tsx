@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { TemplateCard } from "@/components/TemplateCard";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { publicPageMetadata } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
+
+export const metadata = publicPageMetadata("/");
 
 export default function HomePage() {
   return (
@@ -27,7 +30,7 @@ export default function HomePage() {
           <dl className="mt-8 grid grid-cols-3 gap-3 text-sm">
             <div className="rounded-xl border border-[var(--rule-soft)] bg-[var(--card)] p-3">
               <dt className="text-[var(--ink-soft)]">Templates</dt>
-              <dd className="serif text-2xl">12</dd>
+              <dd className="serif text-2xl">{TEMPLATES.length}</dd>
             </div>
             <div className="rounded-xl border border-[var(--rule-soft)] bg-[var(--card)] p-3">
               <dt className="text-[var(--ink-soft)]">Nudge</dt>
@@ -57,7 +60,7 @@ export default function HomePage() {
       <section className="mt-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="serif text-3xl">Twelve verified sheets</h2>
+            <h2 className="serif text-3xl">{TEMPLATES.length} verified sheets</h2>
             <p className="mt-2 text-[var(--ink-soft)]">US Letter and EU A4, generated from the same geometry table.</p>
           </div>
           <Link href="/templates" className="text-sm">

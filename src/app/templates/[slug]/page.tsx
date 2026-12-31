@@ -2,12 +2,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { TemplateMiniSheet } from "@/components/TemplateMiniSheet";
 import { sheetBoundsMm } from "@/lib/geometry";
+import { publicPageMetadata } from "@/lib/site";
 import {
   TEMPLATES,
   getTemplate,
   hGapMm,
   labelCount,
   paperOf,
+  relatedTemplates,
   shapeLabel,
   vGapMm,
 } from "@/lib/templates";
@@ -20,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const template = getTemplate(slug);
   if (!template) return { title: "Template" };
-  return {
-    title: `Avery ${template.code} label template`,
-    description: `Verified ${template.code} ${paperOf(template).name} label sheet: ${template.labelWidthMm} × ${template.labelHeightMm} mm, ${labelCount(template)} labels.`,
-  };
+  return publicPageMetadata(`/templates/${template.slug}`, {
+    title: { absolute: template.seoTitle },
+    description: template.seoDescription,
+  });
 }
 
 export default async function TemplateLandingPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -32,6 +34,7 @@ export default async function TemplateLandingPage({ params }: { params: Promise<
   if (!template) notFound();
   const paper = paperOf(template);
   const bounds = sheetBoundsMm(template);
+  const related = relatedTemplates(template);
 
   const rows = [
     ["Paper", `${paper.name} · ${paper.widthMm} × ${paper.heightMm} mm`],
@@ -56,10 +59,15 @@ export default async function TemplateLandingPage({ params }: { params: Promise<
           {template.aliases.length ? ` · also ${template.aliases.join(", ")}` : ""}
         </p>
         <h1 className="serif mt-2 text-4xl">
-          {template.code} {template.name}
+          Avery {template.code} {template.name}
         </h1>
-        <p className="mt-3 max-w-2xl text-[var(--ink-soft)]">{template.use}. These figures are the verified official
-          millimetre measurements used by TrueSheet.</p>
+        <p className="mt-3 max-w-2xl text-[var(--ink-soft)]">{template.intro}</p>
+        <p className="mt-3 max-w-2xl text-sm text-[var(--ink-soft)]">
+          These figures are the verified official millimetre measurements used by TrueSheet.
+          {template.aliases.length
+            ? ` Compatible product numbers confirmed on the Avery template page: ${template.aliases.join(", ")}.`
+            : ""}
+        </p>
         <table className="mt-6 w-full border-collapse text-sm">
           <tbody>
             {rows.map(([label, value]) => (
@@ -89,8 +97,24 @@ export default async function TemplateLandingPage({ params }: { params: Promise<
             All templates
           </Link>
         </div>
+        <section className="mt-8">
+          <h2 className="serif text-2xl">Related templates</h2>
+          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            {related.map((item) => (
+              <li key={item.id}>
+                <Link href={`/templates/${item.slug}`}>
+                  Avery {item.code} · {item.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
         <p className="mt-6 text-xs text-[var(--ink-soft)]">
-          TrueSheet is not affiliated with Avery Products Corporation. Avery is a trademark of its owner.
+          Geometry source:{" "}
+          <a href={template.sourceUrl} rel="noreferrer">
+            {template.sourceUrl}
+          </a>
+          . TrueSheet is not affiliated with Avery Products Corporation. Avery is a trademark of its owner.
         </p>
       </div>
     </div>

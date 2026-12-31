@@ -1,9 +1,10 @@
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { publicPageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata = publicPageMetadata("/pro", {
   title: "TrueSheet Pro early access",
   description: "Join the TrueSheet Pro waitlist for CSV batch merge, saved recipes, custom grids, QR codes, and barcodes.",
-};
+});
 
 const features = [
   {
@@ -30,7 +31,7 @@ export default function ProPage() {
       <p className="text-xs uppercase tracking-[0.18em] text-[var(--rule)]">Early access</p>
       <h1 className="serif mt-2 text-4xl">TrueSheet Pro · $19 one-time</h1>
       <p className="mt-4 max-w-2xl text-lg text-[var(--ink-soft)]">
-        The free designer already exports lossless sheets for all 12 templates. Pro is for makers who print a different
+        The free designer already exports lossless sheets for every verified template. Pro is for makers who print a different
         flavor, ingredient list, or batch code on every label.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">

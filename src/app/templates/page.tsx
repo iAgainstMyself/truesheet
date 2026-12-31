@@ -1,10 +1,11 @@
 import { TemplateCard } from "@/components/TemplateCard";
+import { publicPageMetadata } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 
-export const metadata = {
+export const metadata = publicPageMetadata("/templates", {
   title: "Label sheet templates",
   description: "Verified Avery-compatible US Letter and A4 label sheet dimensions in millimetres.",
-};
+});
 
 export default function TemplatesPage() {
   return (

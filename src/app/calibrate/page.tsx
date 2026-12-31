@@ -1,9 +1,10 @@
 import { CalibrateClient } from "@/components/CalibrateClient";
+import { publicPageMetadata } from "@/lib/site";
 
-export const metadata = {
+export const metadata = publicPageMetadata("/calibrate", {
   title: "Printer calibration",
   description: "Print a 100 mm calibration sheet and store millimetre nudge and scale correction.",
-};
+});
 
 export default function CalibratePage() {
   return (

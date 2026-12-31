@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "";
   return [
-    { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
-    { url: `${base}/templates`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/design`, changeFrequency: "weekly", priority: 0.9 },
-    { url: `${base}/calibrate`, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${base}/pro`, changeFrequency: "monthly", priority: 0.6 },
+    { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/templates"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/design"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/calibrate"), changeFrequency: "monthly", priority: 0.7 },
+    { url: absoluteUrl("/pro"), changeFrequency: "monthly", priority: 0.6 },
     ...TEMPLATES.map((template) => ({
-      url: `${base}/templates/${template.slug}`,
+      url: absoluteUrl(`/templates/${template.slug}`),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
